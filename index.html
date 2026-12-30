@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="Cegah Stunting: alat bantu skrining tanda risiko stunting dan panduan pencegahan untuk orang tua. Bekerja 100% offline.">
+<title>Cegah Stunting — Cek Tanda &amp; Panduan Pencegahan</title>
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#0a1f44;
+  --muted:#46587a;
+  --accent:#1557e0;
+  --accent-ink:#ffffff;
+  --amber:#ffa62b;
+  --alt:#eef3fb;
+  --surface:#ffffff;
+  --line:#d7e0ee;
+  --teal:#0f766e;
+  --teal-dark:#0b5d56;
+  --teal-soft:#e6f6f4;
+  --teal-line:#bfe5e0;
+  --low:#15803d;
+  --low-bg:#eaf7ee;
+  --mid:#a15c07;
+  --mid-bg:#fff5df;
+  --high:#b42318;
+  --high-bg:#fdecea;
+  --radius:10px;
+  --shadow:0 10px 30px rgba(10,31,68,.08);
+  --shadow-lg:0 24px 60px rgba(10,31,68,.14);
+  --font-head:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-body:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  padding-bottom:92px;
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--text);
+  background:var(--bg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+button,input{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;letter-spacing:-.02em;margin:0 0 .55em;color:var(--text)}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+::selection{background:#cfe9e5;color:#062c28}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.icon{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--text);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+.skip-link:focus{top:12px}
+.print-only{display:none!important}
+.view{display:none}
+.view.is-active{display:block}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;padding:6px 0;color:var(--text);text-align:left}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(15,118,110,.24)}
+.brand-mark .icon{width:23px;height:23px}
+.brand-name{font-family:var(--font-head);font-weight:600;font-size:1.02rem;letter-spacing:-.02em;white-space:nowrap}
+.brand-name b{font-weight:800;color:var(--teal-dark)}
+.top-nav{display:none;align-items:center;gap:4px}
+.top-link{border:0;background:transparent;padding:9px 15px;border-radius:9px;font-family:var(--font-head);font-weight:600;font-size:.88rem;color:var(--muted)}
+.top-link:hover{background:var(--alt);color:var(--text)}
+.top-link.active{background:var(--teal-soft);color:var(--teal-dark);font-weight:700}
+.offline-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 10px;font-size:.74rem;font-weight:600;white-space:nowrap}
+.offline-pill .dot{width:7px;height:7px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 3px rgba(34,160,107,.14)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1.5px solid transparent;border-radius:10px;
+  padding:14px 20px;min-height:50px;
+  font-family:var(--font-head);font-weight:700;font-size:.95rem;line-height:1.2;
+  text-align:center;text-decoration:none;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn .icon{width:19px;height:19px}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 9px 22px rgba(15,118,110,.24)}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-secondary{background:#fff;color:var(--text);border-color:var(--line);box-shadow:0 6px 16px rgba(10,31,68,.06)}
+.btn-secondary:hover{border-color:var(--teal);color:var(--teal-dark);background:#fff}
+.btn-ghost{background:transparent;color:var(--teal-dark)}
+.btn-ghost:hover{background:var(--teal-soft)}
+.btn-white{background:#fff;color:var(--teal-dark)}
+.btn-white:hover{background:#eefaf7}
+.btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-outline-light:hover{background:rgba(255,255,255,.12)}
+.btn-lg{min-height:58px;padding:17px 22px;font-size:1.02rem}
+.btn-sm{min-height:38px;padding:9px 12px;font-size:.8rem;border-radius:8px}
+.btn-block{width:100%}
+
+/* ---------- Home hero ---------- */
+.hero{background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding:30px 0 44px}
+.hero-grid>*{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal-dark);border:1px solid var(--teal-line);border-radius:999px;padding:7px 12px;font-family:var(--font-head);font-size:.75rem;font-weight:700;letter-spacing:.01em;margin-bottom:18px}
+.trigger{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.hero h1{font-size:clamp(1.9rem,7.1vw,4.7rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0 0 16px;overflow-wrap:break-word}
+.hero h1 span{color:var(--teal)}
+.hero-lead{font-size:clamp(1.04rem,1.7vw,1.22rem);line-height:1.55;color:var(--muted);max-width:35ch;margin:0 0 24px}
+.hero-actions{display:grid;gap:12px;margin-bottom:20px;max-width:470px}
+.hero-note{display:flex;gap:10px;align-items:flex-start;background:#f7f9fd;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:12px 14px;color:var(--muted);font-size:.86rem;line-height:1.5;max-width:560px;margin:0;overflow-wrap:break-word}
+.hero-note>span{min-width:0}
+.hero-note .icon{width:18px;height:18px;color:var(--mid);margin-top:2px}
+.hero-media{position:relative;padding-bottom:8px}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:10px;box-shadow:var(--shadow-lg)}
+.hero-media img.is-broken,.photo-wrap img.is-broken{display:none}
+.hero-media.is-broken::before,.photo-wrap.is-broken::before{content:"\1F476";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--teal-soft),#e8f3f1);border:1px solid var(--teal-line);border-radius:10px}
+.photo-wrap.is-broken{padding:0 14px 14px 0}
+.hero-media.is-broken{padding-bottom:8px}
+.hero-float{position:absolute;left:14px;bottom:24px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;box-shadow:0 14px 34px rgba(10,31,68,.18);max-width:calc(100% - 28px)}
+.float-num{font-family:var(--font-head);font-weight:800;font-size:2rem;line-height:1;color:var(--teal)}
+.hero-float strong{display:block;font-family:var(--font-head);font-size:.84rem;line-height:1.2}
+.hero-float small{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
+
+/* ---------- Home sections ---------- */
+.home-section{padding:66px 0}
+.home-section.alt{background:var(--alt)}
+.section-title{font-size:clamp(1.75rem,3.8vw,2.55rem);font-weight:800;margin:0 0 18px}
+.section-lead{font-size:1.04rem;line-height:1.65;color:var(--muted);max-width:62ch;margin:0 0 18px}
+.two-col{display:grid;gap:34px}
+.photo-wrap{position:relative;padding:0 14px 14px 0}
+.photo-wrap::before{content:"";position:absolute;right:0;bottom:0;width:62%;height:58%;background:var(--amber);border-radius:10px}
+.photo-wrap img{position:relative;z-index:1;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;box-shadow:var(--shadow-lg)}
+.check-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.check-list li{display:flex;gap:12px;align-items:flex-start}
+.check-list .c-ic{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;margin-top:2px}
+.check-list .c-ic .icon{width:16px;height:16px}
+.check-list strong{display:block;font-family:var(--font-head);font-size:.98rem;line-height:1.3;margin-bottom:2px}
+.check-list span{display:block;color:var(--muted);font-size:.92rem;line-height:1.5}
+.callout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:15px 16px;margin:22px 0 0;box-shadow:0 6px 18px rgba(10,31,68,.05)}
+.callout strong{display:block;font-family:var(--font-head);font-size:.95rem;margin-bottom:3px}
+.callout p{margin:0;color:var(--muted);font-size:.92rem}
+.pillars{display:grid;gap:16px;margin-top:30px}
+.pillar{border-radius:10px;padding:26px 24px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.pillar:nth-child(1){background:var(--teal);border-color:var(--teal);color:#fff}
+.pillar:nth-child(1) p{color:#d7f0ec}
+.pillar:nth-child(2){background:var(--alt);box-shadow:none}
+.pillar:nth-child(3){background:#fff7ea;border-color:#f1d3a3;box-shadow:none}
+.pillar-num{display:block;font-family:var(--font-head);font-weight:800;font-size:2.5rem;line-height:1;color:var(--amber);margin-bottom:20px}
+.pillar:nth-child(1) .pillar-num{color:#ffd08a}
+.pillar h3{font-size:1.25rem;margin:0 0 8px;color:inherit}
+.pillar p{margin:0;font-size:.94rem;line-height:1.6;color:var(--muted)}
+.statement-band{background:var(--text);color:#fff;padding:62px 0}
+.statement{font-family:var(--font-head);font-weight:700;font-size:clamp(1.5rem,3.5vw,2.45rem);line-height:1.25;letter-spacing:-.025em;max-width:980px;margin:0 0 18px;padding-left:22px;border-left:6px solid var(--amber)}
+.statement-sub{color:#b9c7e2;max-width:650px;margin:0;font-size:1rem;padding-left:28px}
+.sign-list{display:grid;gap:0;margin-top:6px}
+.sign-item{display:flex;gap:13px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.sign-item:last-child{border-bottom:0}
+.sign-ic{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--teal-dark);display:grid;place-items:center;margin-top:2px}
+.sign-ic .icon{width:17px;height:17px}
+.sign-item strong{display:block;font-family:var(--font-head);font-size:.98rem;line-height:1.3;margin-bottom:3px}
+.sign-item span{display:block;font-size:.92rem;color:var(--muted);line-height:1.5}
+.cta-band{background:var(--teal);border-radius:10px;padding:32px 24px;display:grid;gap:24px;align-items:center;color:#fff;box-shadow:0 20px 46px rgba(15,118,110,.2)}
+.cta-band h2{color:#fff;font-size:clamp(1.55rem,3.1vw,2.15rem);margin:0 0 10px}
+.cta-band p{color:#d9f2ee;margin:0;max-width:56ch}
+.cta-actions{display:grid;gap:12px}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--alt);border-top:1px solid var(--line);padding:46px 0 26px}
+.footer-grid{display:grid;gap:28px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--font-head);font-weight:800;font-size:1.05rem}
+.footer-brand .brand-mark{width:34px;height:34px}
+.footer-about{color:var(--muted);font-size:.9rem;max-width:40ch;margin:0}
+.site-footer h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px;color:var(--text)}
+.footer-links{display:grid;gap:7px;justify-items:start}
+.footer-links button{border:0;background:transparent;padding:0;color:var(--muted);font-size:.9rem;text-align:left}
+.footer-links button:hover{color:var(--teal-dark);text-decoration:underline}
+.footer-note{color:var(--muted);font-size:.86rem;line-height:1.55;margin:0;max-width:42ch}
+.footer-credit{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.credit-list{display:grid;gap:8px;margin:0;padding:0}
+.credit-list>div{display:flex;gap:10px;font-size:.88rem}
+.credit-list dt{color:var(--muted);min-width:76px;margin:0}
+.credit-list dd{margin:0;color:var(--text);font-weight:600}
+.footer-bottom{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;color:var(--muted);font-size:.79rem}
+
+/* ---------- Bottom nav ---------- */
+.bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(620px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(10,31,68,.12);z-index:70}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 6px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-family:var(--font-head);font-weight:600;font-size:.74rem;line-height:1.1}
+.nav-item .icon{width:22px;height:22px}
+.nav-item:hover{background:var(--alt);color:var(--text)}
+.nav-item.active{background:var(--teal-soft);color:var(--teal-dark);font-weight:700}
+
+/* ---------- Screen / form ---------- */
+.screen-wrap{max-width:900px;padding:34px 0 56px}
+.screen-head{text-align:center;max-width:690px;margin:0 auto 24px}
+.screen-head h2{font-size:clamp(1.95rem,4.5vw,2.7rem);margin:0 0 10px}
+.screen-head p{color:var(--muted);margin:0}
+.screen-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:22px;scroll-margin-top:84px}
+.progress-wrap{margin-bottom:24px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-head);font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.progress-track{height:8px;border-radius:999px;background:var(--alt);border:1px solid var(--line);overflow:hidden}
+.progress-fill{display:block;height:100%;border-radius:999px;background:var(--teal);transition:width .3s ease}
+.step-kicker{display:block;font-family:var(--font-head);font-weight:700;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:6px}
+.form-step h3{font-size:1.55rem;margin:0 0 8px}
+.step-desc{color:var(--muted);font-size:.94rem;margin:0 0 20px}
+.field{margin:0 0 18px;padding:0;border:0;min-width:0}
+.field label,.field legend{display:block;width:100%;font-family:var(--font-head);font-weight:700;font-size:.92rem;margin:0 0 8px;padding:0;color:var(--text)}
+.field label span,.field legend span{font-family:var(--font-body);font-weight:500;color:var(--muted);font-size:.83rem}
+.input{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;background:#fff;color:var(--text);font-size:1rem;transition:border-color .18s ease,box-shadow .18s ease}
+.input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.14)}
+.input::placeholder{color:#8391aa}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg-btn{min-height:54px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-family:var(--font-head);font-weight:700;font-size:.92rem;padding:12px}
+.seg-btn:hover{border-color:var(--teal)}
+.seg-btn.is-selected{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark);box-shadow:inset 0 0 0 1px var(--teal)}
+.age-row{display:flex;align-items:center;gap:10px}
+.age-unit{font-weight:600;color:var(--muted);font-size:.92rem}
+.field-hint{font-size:.83rem;color:var(--muted);margin:8px 0 0}
+.form-error{background:var(--high-bg);border:1px solid #f0b8b2;color:var(--high);border-radius:10px;padding:11px 14px;margin:2px 0 16px;font-size:.9rem;font-weight:600}
+.step-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.step-nav .btn{flex:1}
+.step-nav .btn-ghost{flex:0 0 auto;padding-inline:14px}
+.question{border:0;padding:0;margin:0;min-width:0}
+.question legend{display:block;width:100%;padding:0;margin:0 0 10px}
+.q-text{display:block;font-family:var(--font-head);font-weight:700;font-size:clamp(1.3rem,3.2vw,1.58rem);line-height:1.3;letter-spacing:-.015em;margin:0 0 10px}
+.q-hint{color:var(--muted);font-size:.93rem;line-height:1.55;margin:0 0 20px;max-width:65ch}
+.options{display:grid;gap:10px;margin-bottom:4px}
+.option{display:flex;align-items:center;gap:13px;width:100%;min-height:60px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;text-align:left;color:var(--text);transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+.option:hover{border-color:var(--teal);background:#f8fdfc}
+.option.is-selected{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.opt-radio{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid #9aa9c1;background:#fff;display:grid;place-items:center}
+.option.is-selected .opt-radio{border-color:var(--teal);background:var(--teal)}
+.option.is-selected .opt-radio::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt-label strong{display:block;font-family:var(--font-head);font-size:.97rem;line-height:1.25}
+.opt-label small{display:block;font-size:.81rem;color:var(--muted);margin-top:2px;line-height:1.35}
+.option.is-selected .opt-label small{color:#2e5f59}
+
+/* ---------- Result ---------- */
+.result-hero{border-radius:10px;padding:22px;border:1px solid}
+.result-hero.low{background:var(--low-bg);border-color:#b8dfc4;color:#0d3b1e}
+.result-hero.medium{background:var(--mid-bg);border-color:#efcf8a;color:#4a2a00}
+.result-hero.high{background:var(--high-bg);border-color:#f0b8b2;color:#5a1510}
+.result-hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.result-pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 12px;font-family:var(--font-head);font-weight:700;font-size:.83rem;color:#fff;background:var(--low)}
+.result-pill .icon{width:16px;height:16px}
+.result-hero.medium .result-pill{background:#b45309}
+.result-hero.high .result-pill{background:var(--high)}
+.result-score{font-family:var(--font-head);font-weight:800;font-size:1.45rem;line-height:1}
+.result-score small{font-size:.76rem;font-weight:600;opacity:.78}
+.result-hero h3{font-size:clamp(1.25rem,3vw,1.55rem);margin:0 0 8px;color:inherit}
+.result-hero p{color:inherit;margin:0 0 14px;font-size:.95rem;line-height:1.55;max-width:64ch}
+.meter{height:10px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(10,31,68,.12);overflow:hidden}
+.meter span{display:block;height:100%;border-radius:999px;background:var(--low)}
+.result-hero.medium .meter span{background:#d97706}
+.result-hero.high .meter span{background:var(--high)}
+.result-meta{margin:10px 0 0!important;font-size:.81rem!important;font-weight:600;opacity:.82}
+.result-disclaimer{display:flex;gap:11px;align-items:flex-start;background:#fff8e8;border:1px solid #f1d39a;border-radius:10px;padding:13px 15px;margin:16px 0 0;color:#5b3a00;font-size:.89rem;line-height:1.55}
+.result-disclaimer .icon{width:19px;height:19px;color:#b45309;margin-top:2px}
+.result-disclaimer p{margin:0}
+.result-section{margin-top:24px}
+.result-section h4{display:flex;align-items:center;gap:8px;font-size:1.04rem;margin:0 0 12px}
+.result-section h4 .icon{width:18px;height:18px;color:var(--teal-dark)}
+.flag-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.flag-list li{display:flex;gap:11px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.flag-ic{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--alt);color:var(--muted);margin-top:2px}
+.flag-ic.yes{background:var(--high-bg);color:var(--high)}
+.flag-ic.unsure{background:var(--mid-bg);color:var(--mid)}
+.flag-ic .icon{width:15px;height:15px}
+.flag-list strong{display:block;font-family:var(--font-head);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;color:var(--muted)}
+.flag-list p{margin:0;font-size:.94rem;line-height:1.45}
+.advice-list{list-style:none;counter-reset:advice;margin:0;padding:0;display:grid;gap:9px}
+.advice-list li{counter-increment:advice;position:relative;padding:12px 14px 12px 46px;border-radius:10px;background:var(--alt);font-size:.94rem;line-height:1.5}
+.advice-list li::before{content:counter(advice);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-size:.76rem;font-weight:700;line-height:1}
+.result-actions{display:grid;gap:10px;margin-top:26px}
+.result-footnote{font-size:.79rem;color:var(--muted);margin:16px 0 0;line-height:1.5}
+
+/* ---------- History ---------- */
+.history-card{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px}
+.history-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.history-head h3{font-size:1.22rem;margin:0}
+.history-head .btn-ghost{color:var(--muted)}
+.history-head .btn-ghost:hover{color:var(--high);background:var(--high-bg)}
+.history-item{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.history-main{flex:1;min-width:0}
+.history-name{font-family:var(--font-head);font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-age{font-family:var(--font-body);font-weight:500;color:var(--muted);font-size:.81rem;margin-left:3px}
+.history-meta{color:var(--muted);font-size:.79rem;margin-top:2px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;font-family:var(--font-head);font-weight:700;font-size:.7rem;white-space:nowrap}
+.pill.low{background:var(--low-bg);color:#146c33}
+.pill.medium{background:var(--mid-bg);color:#8a4b00}
+.pill.high{background:var(--high-bg);color:#9e1c12}
+.icon-btn{flex:0 0 38px;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);display:grid;place-items:center}
+.icon-btn:hover{border-color:#e3a19a;color:var(--high);background:#fff7f6}
+.icon-btn .icon{width:18px;height:18px}
+.empty-state{display:flex;gap:11px;align-items:flex-start;border:1px dashed var(--line);border-radius:10px;padding:15px;background:#fbfcff;color:var(--muted)}
+.empty-state .icon{width:21px;height:21px;color:var(--teal-dark);margin-top:2px}
+.empty-state p{margin:0;font-size:.91rem}
+.storage-note{border:1px solid #f1d39a;background:#fff8e8;color:#8a4b00;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:.81rem;line-height:1.45}
+
+/* ---------- Grafik pertumbuhan ---------- */
+.growth-card{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px}
+@media (min-width:720px){ .growth-card{padding:26px} }
+.growth-grid .field label{display:block;width:100%;font-family:var(--font-head);font-weight:700;font-size:.92rem;margin:0 0 8px;color:var(--text)}
+.growth-grid .field input,.growth-grid .field select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;color:var(--text);font-size:.98rem}
+.growth-grid .field input:focus,.growth-grid .field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.14)}
+.kader-form .field label{display:block;width:100%;font-family:var(--font-head);font-weight:700;font-size:.92rem;margin:0 0 8px;color:var(--text)}
+.kader-form .field input,.kader-form .field select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;color:var(--text);font-size:.98rem}
+.kader-form .field input:focus,.kader-form .field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.14)}
+.kader-item .pill{flex:0 0 auto}
+.kader-item .kader-item-actions .icon-btn.confirm{border-color:#e3a19a;color:var(--high);background:#fff7f6}
+.growth-row .pill{flex:0 0 auto}
+.growth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.growth-tab{min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-family:var(--font-head);font-weight:700;font-size:.88rem;padding:10px 12px;text-align:center}
+.growth-tab:hover{border-color:var(--teal)}
+.growth-tab.is-active{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-dark);box-shadow:inset 0 0 0 1px var(--teal)}
+.growth-grid{display:grid;gap:14px}
+.growth-grid .field{margin:0}
+.growth-chart-box{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+.growth-chart{width:100%;height:auto;display:block}
+.growth-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:.78rem;color:var(--muted)}
+.growth-legend span{display:inline-flex;align-items:center;gap:6px}
+.growth-legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.legend-low{background:#d9f2e0;border:1px solid #86c79a}
+.legend-mid{background:#fff1cf;border:1px solid #e0b45a}
+.legend-high{background:#fbdcd6;border:1px solid #d99a90}
+.legend-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 1px var(--teal)}
+.growth-status{margin-top:14px;border-radius:10px;padding:13px 15px;border:1px solid;font-size:.92rem;line-height:1.5}
+.growth-status strong{display:block;font-family:var(--font-head);font-size:.98rem;margin-bottom:3px}
+.growth-status.low{background:var(--low-bg);border-color:#b8dfc4;color:#0d3b1e}
+.growth-status.medium{background:var(--mid-bg);border-color:#efcf8a;color:#4a2a00}
+.growth-status.high{background:var(--high-bg);border-color:#f0b8b2;color:#5a1510}
+.growth-status.none{background:var(--alt);border-color:var(--line);color:var(--muted)}
+.growth-note{font-size:.8rem;color:var(--muted);margin:12px 0 0;line-height:1.5}
+.growth-list{margin-top:16px}
+.growth-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.growth-row-main{flex:1;min-width:0}
+.growth-row-name{font-family:var(--font-head);font-weight:700;font-size:.92rem}
+.growth-row-meta{color:var(--muted);font-size:.79rem;margin-top:2px}
+
+/* ---------- Mode kader ---------- */
+.kader-wrap{max-width:1100px;padding:34px 0 60px}
+.kader-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.kader-card h3{font-size:1.2rem;margin:0 0 4px}
+.kader-card .step-desc{margin:0 0 16px}
+.kader-form{display:grid;gap:14px}
+.kader-form .field{margin:0}
+.kader-form-row{display:grid;gap:14px}
+.kader-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 18px}
+.kader-stat{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;text-align:center}
+.kader-stat b{display:block;font-family:var(--font-head);font-size:1.6rem;line-height:1.1}
+.kader-stat span{display:block;font-size:.74rem;color:var(--muted);margin-top:3px;line-height:1.3}
+.kader-stat.low b{color:var(--low)}
+.kader-stat.medium b{color:var(--mid)}
+.kader-stat.high b{color:var(--high)}
+.kader-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.kader-toolbar .input{flex:1 1 180px;min-height:44px;padding:10px 12px;font-size:.9rem}
+.kader-toolbar select{flex:0 1 150px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--text);font-size:.88rem}
+.kader-list{display:grid;gap:0}
+.kader-item{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.kader-item:first-child{border-top:0}
+.kader-item-main{flex:1;min-width:0}
+.kader-item-name{font-family:var(--font-head);font-weight:700;font-size:.95rem}
+.kader-item-meta{color:var(--muted);font-size:.8rem;margin-top:2px;line-height:1.45}
+.kader-item-actions{display:flex;gap:6px;flex:0 0 auto}
+.kader-item-actions .icon-btn{flex:0 0 36px;width:36px;height:36px}
+.kader-actions{display:grid;gap:10px;margin-top:18px}
+.kader-empty{display:flex;gap:11px;align-items:flex-start;border:1px dashed var(--line);border-radius:10px;padding:15px;background:#fbfcff;color:var(--muted)}
+.kader-empty p{margin:0;font-size:.9rem}
+.kader-export{width:100%;min-height:150px;margin-top:12px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;line-height:1.5;color:var(--text);background:#fbfcff}
+@media (min-width:560px){
+  .kader-form-row{grid-template-columns:1fr 1fr}
+  .kader-actions{grid-template-columns:1fr 1fr}
+}
+@media (min-width:720px){
+  .kader-card{padding:26px}
+  .growth-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- Guide ---------- */
+.guide-wrap{max-width:1100px;padding:36px 0 60px}
+.page-head{max-width:730px;margin-bottom:28px}
+.page-head h2{font-size:clamp(1.95rem,4.3vw,2.7rem);margin:0 0 10px}
+.page-head p{color:var(--muted);margin:0}
+.guide-layout{display:grid;gap:22px}
+.guide-side{background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:18px}
+.guide-side h3{font-size:.98rem;margin:0 0 12px}
+.guide-index{display:grid;gap:3px}
+.guide-index button{display:flex;align-items:flex-start;gap:9px;width:100%;padding:8px 9px;border:0;border-radius:8px;background:transparent;color:var(--text);text-align:left;font-size:.86rem;line-height:1.35;font-weight:500}
+.guide-index button:hover{background:#fff}
+.guide-index button.is-active{background:#fff;color:var(--teal-dark);font-weight:700;box-shadow:0 2px 8px rgba(10,31,68,.06)}
+.guide-index .num{font-family:var(--font-head);font-weight:700;font-size:.7rem;color:#b26a00;padding-top:2px}
+.guide-side-note{margin:14px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:.79rem;color:var(--muted);line-height:1.5}
+.accordion{display:grid;gap:11px}
+.acc-item{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px rgba(10,31,68,.04);overflow:hidden;scroll-margin-top:86px}
+.acc-item.is-open{border-color:var(--teal-line);box-shadow:var(--shadow)}
+.acc-btn{display:flex;align-items:center;gap:12px;width:100%;padding:16px 16px;border:0;background:#fff;color:var(--text);text-align:left;font-family:var(--font-head);font-weight:700;font-size:.98rem;line-height:1.3}
+.acc-btn:hover{background:#f8fbfa}
+.acc-item.is-open .acc-btn{background:var(--teal-soft);color:var(--teal-dark)}
+.acc-num{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--alt);color:var(--teal-dark);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.acc-item.is-open .acc-num{background:var(--teal);color:#fff}
+.acc-title{flex:1}
+.acc-chevron{width:19px;height:19px;color:var(--teal-dark);transition:transform .2s ease}
+.acc-item.is-open .acc-chevron{transform:rotate(180deg)}
+.acc-panel{padding:4px 18px 22px;border-top:1px solid var(--line);font-size:.95rem}
+.acc-panel[hidden]{display:none}
+.acc-panel p{color:#263a5c;max-width:70ch}
+.acc-panel h4{font-size:.99rem;margin:20px 0 8px;color:var(--text)}
+.acc-panel ul,.acc-panel ol{margin:0 0 14px;padding-left:20px;display:grid;gap:6px}
+.acc-panel li{max-width:68ch}
+.acc-panel li::marker{color:var(--teal);font-weight:700}
+.tip{border-left:4px solid var(--teal);border-radius:0 10px 10px 0;background:var(--teal-soft);padding:12px 14px;margin:15px 0 0;font-size:.92rem;color:#123f3a}
+.tip strong{font-family:var(--font-head)}
+.table-scroll{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px}
+.guide-table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:520px}
+.guide-table th{background:var(--alt);font-family:var(--font-head);font-size:.77rem;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.guide-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.guide-table tr:last-child td{border-bottom:0}
+.menu-grid{display:grid;gap:9px;margin:12px 0 16px}
+.menu-card{background:var(--alt);border-radius:10px;padding:13px}
+.menu-card strong{display:block;font-family:var(--font-head);font-size:.86rem;margin-bottom:3px}
+.menu-card span{display:block;font-size:.84rem;color:var(--muted);line-height:1.5}
+.danger-list{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:8px}
+.danger-list li{display:flex;gap:9px;align-items:flex-start;background:#fdf1ef;border:1px solid #f4c7c0;border-radius:10px;padding:10px 12px;font-size:.91rem;line-height:1.5;color:#5e1810}
+.danger-list .icon{width:17px;height:17px;color:var(--high);margin-top:3px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:98px;transform:translate(-50%,12px);z-index:90;max-width:min(430px,calc(100% - 32px));background:var(--text);color:#fff;border-radius:10px;padding:12px 16px;box-shadow:var(--shadow-lg);font-size:.88rem;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.toast.success{background:var(--teal-dark)}
+.toast.error{background:var(--high)}
+
+/* ---------- Responsive ---------- */
+@media (min-width:560px){
+  .result-actions{grid-template-columns:1fr 1fr}
+  .result-actions .btn-ghost{grid-column:1 / -1}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .cta-actions{grid-template-columns:1fr 1fr}
+}
+@media (min-width:720px){
+  .screen-card{padding:32px}
+  .history-card{padding:26px}
+  .footer-grid{grid-template-columns:1.35fr .7fr 1fr;gap:44px}
+  .pillars{grid-template-columns:repeat(3,1fr);gap:20px}
+  .hero-actions{display:flex;flex-wrap:wrap}
+  .hero-actions .btn{flex:1 1 220px}
+}
+@media (min-width:860px){
+  .top-nav{display:flex}
+  .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center;padding:62px 0 76px}
+  .hero-lead{font-size:1.2rem}
+  .hero-media img{aspect-ratio:5/4}
+  .section-title{letter-spacing:-.03em}
+  .two-col{grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .home-section{padding:78px 0}
+  .cta-band{grid-template-columns:1fr auto;padding:42px 46px;gap:36px}
+  .cta-actions{grid-template-columns:auto auto}
+  .guide-layout{grid-template-columns:270px minmax(0,1fr);gap:30px;align-items:start}
+  .guide-side{position:sticky;top:88px}
+}
+@media (min-width:960px){
+  .statement-band{padding:74px 0}
+  .hero h1{letter-spacing:-.05em}
+}
+@media (max-width:420px){
+  .brand-name{font-size:.95rem}
+  .offline-pill{font-size:.68rem;padding:5px 8px}
+  .hero-float{padding:9px 11px;bottom:20px}
+  .float-num{font-size:1.7rem}
+  .statement{padding-left:16px}
+  .statement-sub{padding-left:22px}
+  .screen-card{padding:18px}
+  .history-item{flex-wrap:wrap}
+  .history-main{flex-basis:calc(100% - 100px)}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;padding:0!important}
+  body{font-size:11pt;line-height:1.45;color:#000!important}
+  .site-header,.bottom-nav,.site-footer,.no-print,.screen-head,#historySection,.progress-wrap,.growth-chart-box,.growth-list{display:none!important}
+  .site-header,.bottom-nav,.site-footer,.no-print,.screen-head,#historySection,.progress-wrap{display:none!important}
+  .view{display:none!important}
+  #view-screen{display:block!important}
+  .wrap{width:100%!important;max-width:none!important;margin:0!important}
+  .screen-wrap{max-width:none!important;padding:0!important}
+  .screen-card{box-shadow:none!important;border:0!important;padding:0!important;background:#fff!important}
+  .print-only{display:block!important}
+  .print-head{font-family:var(--font-head);font-weight:700;font-size:13pt;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:14px}
+  .result-hero{border:1px solid #777!important;background:#fff!important;color:#000!important;padding:16px!important}
+  .result-hero .result-pill{background:#000!important;color:#fff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .result-hero.medium .result-pill,.result-hero.high .result-pill{background:#000!important}
+  .result-hero .meter span{background:#555!important}
+  .result-disclaimer{background:#fff!important;border:1px solid #777!important;color:#000!important}
+  .advice-list li{background:#f3f3f3!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .advice-list li::before{background:#000!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .flag-list li{border-color:#999!important;break-inside:avoid}
+  .result-section{break-inside:avoid}
+  .result-actions{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke isi</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button class="brand" type="button" data-go="home" aria-label="Cegah Stunting, kembali ke beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/><path d="M12 8v6"/><path d="M9.5 11.5h5"/></svg>
+      </span>
+      <span class="brand-name">Cegah<b>Stunting</b></span>
+    </button>
+    <nav class="top-nav" aria-label="Navigasi utama">
+      <button class="top-link active" type="button" data-go="home">Beranda</button>
+      <button class="top-link" type="button" data-go="screen">Cek Tanda</button>
+      <button class="top-link" type="button" data-go="kader">Mode Kader</button>
+      <button class="top-link" type="button" data-go="guide">Panduan</button>
+    </nav>
+    <span class="offline-pill"><span class="dot" aria-hidden="true"></span>Jalan tanpa internet</span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= BERANDA ================= -->
+<section class="view is-active" id="view-home" aria-label="Beranda">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="trigger" aria-hidden="true"></span>Untuk orang tua &amp; kader posyandu</span>
+        <h1>Cek tanda <span>stunting</span> anak, tanpa perlu sinyal.</h1>
+        <p class="hero-lead">Tanya jawab singkat tentang tanda dan faktor risiko stunting, lalu dapatkan anjuran konkret yang bisa langsung dilakukan di rumah.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-go="screen">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+            Mulai Cek Tanda Stunting
+          </button>
+          <button class="btn btn-secondary btn-lg" type="button" data-go="guide">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 19a2.5 2.5 0 0 1 2.5-2.5H19"/></svg>
+            Baca Panduan Pencegahan
+          </button>
+        </div>
+        <p class="hero-note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          <span><strong>Ini alat bantu skrining, bukan diagnosis.</strong> Hasilnya tetap harus dikonfirmasi ke posyandu atau puskesmas lewat pengukuran tinggi badan dan lihat kurva pertumbuhan.</span>
+        </p>
+      </div>
+      <div class="hero-media">
+        <img src="hero-posyandu.jpg" alt="Kader posyandu menimbang dan mengukur anak balita" width="1536" height="1024">
+        <div class="hero-float">
+          <span class="float-num">1000</span>
+          <span><strong>Hari pertama kehidupan</strong><small>Masa paling menentukan pertumbuhan anak</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <div class="wrap two-col">
+      <div>
+        <h2 class="section-title">Apa itu stunting?</h2>
+        <p class="section-lead">Stunting adalah gagal tumbuh pada anak balita akibat kekurangan gizi kronis, terutama pada 1.000 hari pertama kehidupan. Anak terlihat lebih pendek dari anak seusianya, tapi dampaknya bukan cuma tinggi badan.</p>
+        <p class="section-lead">Yang ikut terdampak: perkembangan otak, kemampuan belajar, daya tahan tubuh, sampai produktivitas saat dewasa. Karena itu stunting perlu dicegah sedini mungkin.</p>
+        <div class="callout">
+          <strong>Yang paling penting: ukur, bukan menebak.</strong>
+          <p>Penentuan stunting hanya bisa lewat pengukuran tinggi badan menurut umur dan melihat kurva pertumbuhan di posyandu atau puskesmas.</p>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <img src="hero-posyandu-weigh.jpg" alt="Penimbangan anak di posyandu" width="1536" height="1024">
+      </div>
+    </div>
+  </div>
+
+  <div class="home-section alt">
+    <div class="wrap">
+      <h2 class="section-title">Tanda yang perlu diperhatikan</h2>
+      <p class="section-lead">Tanda-tanda ini bukan vonis, tapi jadi alasan untuk segera memeriksakan anak ke posyandu atau puskesmas.</p>
+      <div class="sign-list">
+        <div class="sign-item">
+          <span class="sign-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 21h10"/></svg></span>
+          <span><strong>Anak tampak lebih pendek dari anak seusianya</strong><span>Tinggi badan di bawah standar usianya saat diukur.</span></span>
+        </div>
+        <div class="sign-item">
+          <span class="sign-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+          <span><strong>Berat badan naik lambat atau tidak naik</strong><span>Garis pertumbuhan di kartu KMS mendatar atau turun.</span></span>
+        </div>
+        <div class="sign-item">
+          <span class="sign-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg></span>
+          <span><strong>Sering sakit, diare, atau infeksi berulang</strong><span>Infeksi berulang membuat gizi anak makin terkuras.</span></span>
+        </div>
+        <div class="sign-item">
+          <span class="sign-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span>
+          <span><strong>Nafsu makan rendah dan sulit makan</strong><span>Asupan gizi harian tidak cukup untuk pertumbuhan.</span></span>
+        </div>
+        <div class="sign-item">
+          <span class="sign-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>
+          <span><strong>Terlambat berjalan, bicara, atau bergerak</strong><span>Perkembangan motorik dan bahasa bisa ikut tertunda.</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="statement-band">
+    <div class="wrap">
+      <p class="statement">Stunting bisa dicegah. Kuncinya ada di 1.000 hari pertama kehidupan: gizi ibu, ASI eksklusif, MPASI bergizi, sanitasi bersih, dan imunisasi lengkap.</p>
+      <p class="statement-sub">Semua langkah itu bisa dimulai dari rumah, dengan panduan yang bisa dibaca kapan saja — bahkan tanpa internet.</p>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <div class="wrap">
+      <h2 class="section-title">Tiga langkah pencegahan</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-num">01</span>
+          <h3>Cukupi gizi 1.000 hari pertama</h3>
+          <p>ASI eksklusif 6 bulan, lalu MPASI bergizi seimbang sampai 2 tahun. Ibu hamil dan menyusui juga harus cukup gizi.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02</span>
+          <h3>Jaga lingkungan tetap bersih</h3>
+          <p>Air bersih, jamban sehat, cuci tangan pakai sabun, dan rumah bebas asap rokok. Sanitasi buruk memicu diare berulang.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03</span>
+          <h3>Rutin ke posyandu</h3>
+          <p>Ukur tinggi dan berat badan tiap bulan, lengkapi imunisasi, dan ikuti pemantauan tumbuh kembang anak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-section alt">
+    <div class="wrap two-col">
+      <div class="photo-wrap">
+        <img src="hero-mpasi.jpg" alt="Ibu memberi makan anak dengan menu MPASI bergizi" width="1536" height="1024">
+      </div>
+      <div>
+        <h2 class="section-title">Kenapa aplikasi ini bisa jalan offline?</h2>
+        <p class="section-lead">Di banyak kampung, sinyal belum tentu ada. Karena itu semua isi panduan dan kuis disimpan di dalam aplikasi, bukan di internet.</p>
+        <ul class="check-list">
+          <li><span class="c-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><strong>Tanpa kuota, tanpa sinyal</strong><span>Semua konten sudah tersedia sejak aplikasi dibuka.</span></span></li>
+          <li><span class="c-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><strong>Data anak tersimpan di HP</strong><span>Riwayat cek hanya ada di perangkat ini, tidak dikirim ke mana pun.</span></span></li>
+          <li><span class="c-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-9"/></svg></span><span><strong>Hasil bisa dibagikan atau dicetak</strong><span>Bawa ringkasan hasil ke posyandu untuk ditanyakan ke tenaga kesehatan.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Siap cek tanda stunting anak?</h2>
+          <p>Butuh sekitar 3 menit. Jawab jujur sesuai keadaan anak, hasilnya langsung keluar beserta anjuran yang bisa dilakukan.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-white btn-lg" type="button" data-go="screen">Mulai Cek Sekarang</button>
+          <button class="btn btn-outline-light btn-lg" type="button" data-go="guide">Lihat Panduan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CEK ================= -->
+<section class="view" id="view-screen" aria-label="Cek tanda stunting">
+  <div class="wrap screen-wrap">
+    <div class="screen-head">
+      <h2>Cek Tanda Stunting</h2>
+      <p>Jawab beberapa pertanyaan singkat tentang anak Anda. Hasilnya berupa perkiraan risiko, bukan diagnosis.</p>
+    </div>
+
+    <div class="screen-card" id="screenCard">
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-top"><span id="progressLabel">Langkah 1 dari 3</span><span id="progressPct">0%</span></div>
+        <div class="progress-track"><span class="progress-fill" id="progressFill" style="width:0%"></span></div>
+      </div>
+
+      <!-- Step 1: data anak -->
+      <div class="form-step" id="step1">
+        <span class="step-kicker">Langkah 1 — Data anak</span>
+        <h3>Kenalan dulu, yuk</h3>
+        <p class="step-desc">Data ini hanya disimpan di HP Anda dan dipakai untuk menamai hasil cek.</p>
+        <div class="field">
+          <label for="childName">Nama anak <span>(boleh dikosongkan)</span></label>
+          <input class="input" id="childName" type="text" placeholder="Contoh: Ani" autocomplete="off" maxlength="40">
+        </div>
+        <fieldset class="field">
+          <legend>Jenis kelamin</legend>
+          <div class="segmented" role="group" aria-label="Jenis kelamin anak">
+            <button class="seg-btn" type="button" data-sex="L">Laki-laki</button>
+            <button class="seg-btn" type="button" data-sex="P">Perempuan</button>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="childAge">Umur anak <span>(dalam bulan)</span></label>
+          <div class="age-row">
+            <input class="input" id="childAge" type="number" inputmode="numeric" min="0" max="60" placeholder="Contoh: 24">
+            <span class="age-unit">bulan</span>
+          </div>
+          <p class="field-hint">Untuk anak 0–60 bulan (0–5 tahun). Kalau lebih dari 5 tahun, tetap bisa dicek tapi hasil lebih kasar.</p>
+        </div>
+        <p class="form-error" id="err1" hidden></p>
+        <div class="step-nav">
+          <button class="btn btn-ghost" type="button" data-go="home">Kembali</button>
+          <button class="btn btn-primary" type="button" id="next1">Lanjut</button>
+        </div>
+      </div>
+
+      <!-- Step 2: pertanyaan -->
+      <div class="form-step" id="step2" hidden>
+        <span class="step-kicker">Langkah 2 — Tanda &amp; faktor risiko</span>
+        <div class="question">
+          <legend>
+            <span class="q-text" id="qText">Pertanyaan</span>
+            <span class="q-hint" id="qHint"></span>
+          </legend>
+          <div class="options" id="qOptions" role="group" aria-label="Pilihan jawaban"></div>
+        </div>
+        <p class="form-error" id="err2" hidden></p>
+        <div class="step-nav">
+          <button class="btn btn-ghost" type="button" id="prevQ">Kembali</button>
+          <button class="btn btn-primary" type="button" id="nextQ">Lanjut</button>
+        </div>
+      </div>
+
+      <!-- Step 3: hasil -->
+      <div class="form-step" id="step3" hidden>
+        <div class="print-only print-head">Cegah Stunting — Ringkasan Hasil Cek Tanda Stunting</div>
+        <div class="result-hero" id="resultHero">
+          <div class="result-hero-top">
+            <span class="result-pill" id="resultPill">Risiko Rendah</span>
+            <span class="result-score" id="resultScore">Skor 0</span>
+          </div>
+          <h3 id="resultTitle" style="margin:0 0 6px">Hasil cek</h3>
+          <p class="result-meta" id="resultMeta" style="margin:0"></p>
+          <div class="meter" aria-hidden="true"><span id="meterFill" style="width:0%"></span></div>
+        </div>
+
+        <div class="result-disclaimer" id="resultDisclaimer">
+          <strong>Ini bukan diagnosis.</strong> Hasil ini hanya perkiraan risiko berdasarkan jawaban Anda. Pastikan dengan mengukur tinggi badan anak di posyandu atau puskesmas.
+        </div>
+
+        <div class="result-section">
+          <h4>Yang perlu diperhatikan</h4>
+          <ul class="flag-list" id="flagList"></ul>
+        </div>
+
+        <div class="result-section">
+          <h4>Yang bisa dilakukan sekarang</h4>
+          <ul class="advice-list" id="adviceList"></ul>
+        </div>
+
+        <p class="result-footnote" id="resultFootnote"></p>
+
+        <div class="result-actions no-print">
+          <button class="btn btn-primary" type="button" id="btnShare">Bagikan hasil</button>
+          <button class="btn btn-secondary" type="button" id="btnPrint">Cetak / Simpan PDF</button>
+          <button class="btn btn-ghost" type="button" id="btnAgain">Cek anak lain</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="growth-card no-print" id="growthSection" style="margin-top:22px">
+      <div class="history-head">
+        <div>
+          <h3 style="margin:0">Grafik pertumbuhan</h3>
+          <p class="step-desc" style="margin:4px 0 0">Pantau tinggi dan berat badan anak dibandingkan acuan WHO.</p>
+        </div>
+      </div>
+      <div class="growth-tabs" role="tablist" aria-label="Pilih grafik">
+        <button class="growth-tab is-active" type="button" role="tab" aria-selected="true" data-growth="height">Tinggi badan (TB/U)</button>
+        <button class="growth-tab" type="button" role="tab" aria-selected="false" data-growth="weight">Berat badan (BB/U)</button>
+      </div>
+      <div class="growth-grid">
+        <div class="field">
+          <label for="growthSex">Jenis kelamin</label>
+          <select id="growthSex">
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="growthAge">Umur (bulan)</label>
+          <input id="growthAge" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="0–60">
+        </div>
+        <div class="field">
+          <label for="growthHeight">Tinggi badan (cm)</label>
+          <input id="growthHeight" type="number" inputmode="decimal" min="40" max="130" step="0.1" placeholder="misal 85,5">
+        </div>
+        <div class="field">
+          <label for="growthWeight">Berat badan (kg)</label>
+          <input id="growthWeight" type="number" inputmode="decimal" min="1" max="30" step="0.1" placeholder="misal 11,2">
+        </div>
+      </div>
+      <div id="growthChartBox" class="growth-chart-box" hidden>
+        <svg id="growthChart" class="growth-chart" viewBox="0 0 640 340" role="img" aria-label="Grafik pertumbuhan anak"></svg>
+        <div class="growth-legend">
+          <span><i class="legend-low"></i>Normal</span>
+          <span><i class="legend-mid"></i>Risiko / waspada</span>
+          <span><i class="legend-high"></i>Di bawah acuan</span>
+          <span><i class="legend-dot"></i>Anak ini</span>
+        </div>
+      </div>
+      <div id="growthStatus" class="growth-status none"><strong>Isi data dulu</strong>Masukkan jenis kelamin, umur, dan ukuran anak untuk melihat posisinya di grafik.</div>
+      <p class="growth-note">Grafik memakai acuan pertumbuhan WHO untuk anak 0–60 bulan (median dan batas −2 SD / −3 SD). Hasil ini perkiraan untuk pemantauan awal, bukan diagnosis. Pengukuran resmi tetap di posyandu atau puskesmas.</p>
+      <div class="growth-list" id="growthList"></div>
+    </div>
+
+    <div class="history-card" id="historySection" style="margin-top:22px">
+      <div class="history-head">
+        <h3 style="margin:0">Riwayat cek</h3>
+        <button class="btn btn-ghost btn-sm" type="button" id="btnClearHistory">Hapus semua</button>
+      </div>
+      <div id="historyList"></div>
+      <p class="storage-note" id="storageNote">Riwayat disimpan di HP ini saja.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODE KADER ================= -->
+
+<section class="view" id="view-kader" aria-label="Mode kader posyandu">
+  <div class="wrap kader-wrap">
+    <div class="screen-head">
+      <div>
+        <p class="eyebrow">Mode kader</p>
+        <h2 style="margin:6px 0 0">Catat banyak anak sekaligus</h2>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-go="home">Kembali</button>
+    </div>
+
+    <div class="kader-card">
+      <h3>Tambah data anak</h3>
+      <p class="step-desc">Isi data satu anak, lalu tekan simpan. Semua tersimpan di HP ini saja.</p>
+      <form class="kader-form" id="kaderForm" novalidate>
+        <div class="kader-form-row">
+          <div class="field">
+            <label for="kaderName">Nama atau inisial anak</label>
+            <input id="kaderName" type="text" maxlength="40" placeholder="misal A. atau Ani" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="kaderSex">Jenis kelamin</label>
+            <select id="kaderSex">
+              <option value="L">Laki-laki</option>
+              <option value="P">Perempuan</option>
+            </select>
+          </div>
+        </div>
+        <div class="kader-form-row">
+          <div class="field">
+            <label for="kaderAge">Umur (bulan)</label>
+            <input id="kaderAge" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="0–60">
+          </div>
+          <div class="field">
+            <label for="kaderHeight">Tinggi badan (cm)</label>
+            <input id="kaderHeight" type="number" inputmode="decimal" min="40" max="130" step="0.1" placeholder="misal 85,5">
+          </div>
+        </div>
+        <div class="kader-form-row">
+          <div class="field">
+            <label for="kaderWeight">Berat badan (kg)</label>
+            <input id="kaderWeight" type="number" inputmode="decimal" min="1" max="30" step="0.1" placeholder="misal 11,2">
+          </div>
+          <div class="field">
+            <label for="kaderNote">Catatan (opsional)</label>
+            <input id="kaderNote" type="text" maxlength="80" placeholder="misal posyandu Mawar, 12 Des">
+          </div>
+        </div>
+        <p class="form-error" id="kaderError" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Simpan data anak</button>
+      </form>
+    </div>
+
+    <div class="kader-card">
+      <h3>Daftar anak</h3>
+      <p class="step-desc" id="kaderCount">Belum ada data anak.</p>
+      <div class="kader-summary" id="kaderSummary" hidden>
+        <div class="kader-stat low"><b id="kaderLow">0</b><span>Normal</span></div>
+        <div class="kader-stat medium"><b id="kaderMid">0</b><span>Perlu perhatian</span></div>
+        <div class="kader-stat high"><b id="kaderHigh">0</b><span>Risiko tinggi</span></div>
+      </div>
+      <div class="kader-toolbar" id="kaderToolbar" hidden>
+        <input class="input" id="kaderSearch" type="search" placeholder="Cari nama anak…" aria-label="Cari nama anak">
+        <select id="kaderFilter" aria-label="Saring status">
+          <option value="all">Semua status</option>
+          <option value="high">Risiko tinggi</option>
+          <option value="medium">Perlu perhatian</option>
+          <option value="low">Normal</option>
+        </select>
+      </div>
+      <div class="kader-list" id="kaderList"></div>
+      <div class="kader-empty" id="kaderEmpty">
+        <p>Belum ada anak yang dicatat. Tambahkan lewat formulir di atas, atau pakai <strong>Cek tanda stunting</strong> lalu simpan hasilnya ke daftar kader.</p>
+      </div>
+      <div class="kader-actions">
+        <button class="btn btn-secondary" type="button" id="kaderExport">Ekspor daftar (CSV)</button>
+        <button class="btn btn-ghost" type="button" id="kaderClear">Hapus semua data</button>
+      </div>
+      <textarea class="kader-export" id="kaderExportBox" readonly hidden aria-label="Hasil ekspor CSV"></textarea>
+      <p class="storage-note">Data kader disimpan di HP ini saja dan tidak dikirim ke mana pun.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PANDUAN ================= -->
+<section class="view" id="view-guide" aria-label="Panduan pencegahan stunting">
+  <div class="wrap guide-wrap">
+    <div class="page-head">
+      <h2>Panduan Pencegahan Stunting</h2>
+      <p>Langkah praktis yang bisa dilakukan orang tua dan keluarga, dari masa kehamilan sampai anak berumur 2 tahun.</p>
+    </div>
+    <div class="guide-layout">
+      <aside class="guide-side">
+        <h3>Isi panduan</h3>
+        <div class="guide-index" id="guideIndex"></div>
+        <p class="guide-side-note">Semua isi panduan tersimpan di dalam aplikasi, jadi tetap bisa dibaca tanpa internet.</p>
+      </aside>
+      <div class="accordion" id="accordion"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/><path d="M12 8v6"/><path d="M9.5 11.5h5"/></svg>
+          </span>
+          Cegah Stunting
+        </div>
+        <p class="footer-about">Alat bantu skrining dan panduan pencegahan stunting untuk orang tua. Bekerja tanpa internet, data tersimpan di perangkat Anda.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <div class="footer-links">
+          <button type="button" data-go="home">Beranda</button>
+          <button type="button" data-go="screen">Cek Tanda</button>
+          <button type="button" data-go="kader">Mode Kader</button>
+          <button type="button" data-go="guide">Panduan</button>
+        </div>
+      </div>
+      <div>
+        <h4>Penting</h4>
+        <p class="footer-note">Aplikasi ini bukan pengganti pemeriksaan tenaga kesehatan. Untuk kepastian, bawa anak ke posyandu atau puskesmas terdekat.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+    <div class="footer-bottom">
+      <span>Dibuat untuk orang tua &amp; kader posyandu.</span>
+      <span>Bukan diagnosis medis.</span>
+    </div>
+    <div class="footer-credit">
+      <h4>Biodata Pembuat</h4>
+      <dl class="credit-list">
+        <div><dt>Nama</dt><dd>Jacoba N. Darakay</dd></div>
+        <div><dt>Sekolah</dt><dd>SMAS PGRI Dobo</dd></div>
+        <div><dt>Kelas</dt><dd>11</dd></div>
+        <div><dt>Daerah</dt><dd>Kabupaten Kepulauan Aru, Maluku</dd></div>
+      </dl>
+    </div>
+    </div>
+      <span>Dibuat untuk orang tua &amp; kader posyandu.</span>
+      <span>Bukan diagnosis medis.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+  <button class="nav-item active" type="button" data-go="home">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+    Beranda
+  </button>
+  <button class="nav-item" type="button" data-go="screen">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+    Cek
+  </button>
+  <button class="nav-item" type="button" data-go="guide">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 19a2.5 2.5 0 0 1 2.5-2.5H19"/></svg>
+    Panduan
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Data pertanyaan ---------------- */
+  var QUESTIONS = [
+    { id:"q1", text:"Apakah anak lahir dengan berat badan rendah (di bawah 2,5 kg)?", hint:"Berat lahir rendah adalah salah satu tanda awal risiko gagal tumbuh.", weight:2,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q2", text:"Apakah anak mendapat ASI eksklusif selama 6 bulan pertama?", hint:"ASI eksklusif artinya hanya ASI, tanpa air, madu, atau susu lain, selama 6 bulan pertama.", weight:2, invert:true,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q3", text:"Apakah anak sudah mendapat MPASI yang bergizi dan tepat waktu (mulai 6 bulan)?", hint:"MPASI bergizi: makanan pokok, lauk hewani (ikan, telur, ayam), lauk nabati (tempe, tahu), sayur, dan buah.", weight:2, invert:true,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q4", text:"Apakah anak sering diare atau infeksi berulang (batuk, pilek, demam)?", hint:"Infeksi berulang membuat nafsu makan turun dan gizi anak terkuras.", weight:2,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q5", text:"Apakah anak tampak lebih pendek dibanding anak lain seusianya?", hint:"Perbandingan dengan teman sebaya bisa jadi tanda awal, tapi tetap harus diukur.", weight:2,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q6", text:"Apakah rumah memiliki akses air bersih dan jamban sehat?", hint:"Sanitasi buruk menyebabkan diare dan gangguan penyerapan gizi.", weight:2, invert:true,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q7", text:"Apakah ibu kurang gizi saat hamil (sangat kurus atau anemia)?", hint:"Gizi ibu hamil menentukan berat lahir dan pertumbuhan awal anak.", weight:1,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q8", text:"Apakah jarak kelahiran anak ini dengan saudaranya kurang dari 2 tahun?", hint:"Jarak kelahiran terlalu dekat membuat asupan gizi dan perawatan terbagi.", weight:1,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q9", text:"Apakah anak rutin dibawa ke posyandu untuk ditimbang dan diukur?", hint:"Posyandu adalah tempat paling mudah memantau pertumbuhan anak.", weight:2, invert:true,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] },
+    { id:"q10", text:"Apakah anak punya buku KIA/KMS dan imunisasinya lengkap?", hint:"Buku KIA/KMS mencatat pertumbuhan dan imunisasi anak.", weight:1, invert:true,
+      options:[ {l:"Ya", v:"ya"}, {l:"Tidak", v:"tidak"}, {l:"Tidak tahu", v:"tidak tahu"} ] }
+  ];
+
+  /* ---------------- Data panduan ---------------- */
+  var GUIDE = [
+    { title:"1.000 Hari Pertama Kehidupan", body:
+      "<p>1.000 hari pertama kehidupan dihitung dari masa kehamilan sampai anak berumur 2 tahun. Inilah masa paling menentukan pertumbuhan otak dan tubuh anak.</p>"+
+      "<h4>Yang perlu dilakukan</h4><ul>"+
+      "<li>Ibu hamil rutin memeriksakan kehamilan dan cukup gizi.</li>"+
+      "<li>Bayi mendapat ASI eksklusif selama 6 bulan pertama.</li>"+
+      "<li>Mulai 6 bulan, beri MPASI bergizi seimbang.</li>"+
+      "<li>Lanjutkan ASI sampai anak berumur 2 tahun.</li>"+
+      "<li>Pantau pertumbuhan tiap bulan di posyandu.</li></ul>"+
+      "<div class=\"tip\"><strong>Ingat:</strong> kekurangan gizi pada masa ini sulit diperbaiki setelah anak lewat 2 tahun.</div>" },
+    { title:"ASI Eksklusif 0–6 Bulan", body:
+      "<p>ASI eksklusif berarti bayi hanya diberi ASI saja — tanpa air, madu, atau susu lain — selama 6 bulan pertama.</p>"+
+      "<h4>Manfaatnya</h4><ul>"+
+      "<li>Memenuhi semua kebutuhan gizi bayi di usia 0–6 bulan.</li>"+
+      "<li>Melindungi bayi dari diare dan infeksi.</li>"+
+      "<li>Membantu ikatan ibu dan anak.</li></ul>"+
+      "<h4>Cara praktis</h4><ul>"+
+      "<li>Beri ASI sesering mungkin, minimal 8–12 kali sehari.</li>"+
+      "<li>Jangan beri makanan atau minuman lain sebelum 6 bulan.</li>"+
+      "<li>Kalau ASI terasa kurang, konsultasi ke bidan atau puskesmas.</li></ul>" },
+    { title:"MPASI 6–24 Bulan", body:
+      "<p>Mulai usia 6 bulan, anak butuh makanan pendamping ASI (MPASI) yang bergizi seimbang. Tekstur dan porsinya bertambah sesuai umur.</p>"+
+      "<div class=\"table-scroll\"><table class=\"guide-table\"><tr><th>Umur</th><th>Tekstur</th><th>Frekuensi</th><th>Porsi</th></tr>"+
+      "<tr><td>6–8 bulan</td><td>Bubur halus</td><td>2–3 kali sehari</td><td>Mulai 2–3 sendok makan</td></tr>"+
+      "<tr><td>9–11 bulan</td><td>Bubur kasar, makanan dicincang</td><td>3–4 kali sehari</td><td>Sekitar setengah mangkuk</td></tr>"+
+      "<tr><td>12–24 bulan</td><td>Makanan keluarga, dipotong kecil</td><td>3–4 kali sehari</td><td>Sekitar 3/4 sampai 1 mangkuk</td></tr></table></div>"+
+      "<h4>Contoh menu lokal</h4>"+
+      "<div class=\"menu-grid\">"+
+      "<div class=\"menu-card\"><strong>Bubur ikan</strong><span>Nasi lembut + ikan kembung/skipjack + sedikit sayur bayam.</span></div>"+
+      "<div class=\"menu-card\"><strong>Telur dan tempe</strong><span>Telur rebus dihaluskan + tempe kukus + bubur nasi.</span></div>"+
+      "<div class=\"menu-card\"><strong>Sayur dan buah</strong><span>Labu kuning, wortel, pisang, atau pepaya yang dilumatkan.</span></div>"+
+      "<div class=\"menu-card\"><strong>Pepaya dan pisang</strong><span>Buah lokal yang mudah didapat, kaya vitamin dan serat.</span></div></div>"+
+      "<div class=\"tip\"><strong>Kunci MPASI:</strong> tambahkan lauk hewani setiap kali makan, beri minyak/lemak secukupnya, dan jangan beri gula atau garam berlebih.</div>" },
+    { title:"Gizi Ibu Hamil dan Menyusui", body:
+      "<p>Gizi ibu hamil dan menyusui menentukan pertumbuhan anak sejak dalam kandungan.</p>"+
+      "<h4>Ibu hamil</h4><ul>"+
+      "<li>Makan lebih banyak dan lebih beragam dari biasanya.</li>"+
+      "<li>Rutin periksa kehamilan minimal 6 kali selama hamil.</li>"+
+      "<li>Minum tablet tambah darah sesuai anjuran.</li>"+
+      "<li>Hindari asap rokok dan alkohol.</li></ul>"+
+      "<h4>Ibu menyusui</h4><ul>"+
+      "<li>Makan makanan bergizi dan minum cukup air.</li>"+
+      "<li>Istirahat cukup dan kelola stres.</li>"+
+      "<li>Lanjutkan ASI sampai anak 2 tahun.</li></ul>" },
+    { title:"Air Bersih, Sanitasi, dan Cuci Tangan", body:
+      "<p>Lingkungan yang bersih mencegah diare dan infeksi yang mengganggu penyerapan gizi.</p>"+
+      "<h4>Yang perlu dilakukan</h4><ul>"+
+      "<li>Gunakan air bersih untuk minum, memasak, dan mencuci.</li>"+
+      "<li>Gunakan jamban sehat dan jaga kebersihannya.</li>"+
+      "<li>Cuci tangan pakai sabun sebelum makan, setelah buang air, dan setelah memegang hewan.</li>"+
+      "<li>Simpan makanan tertutup agar tidak dihinggapi lalat.</li>"+
+      "<li>Jaga rumah bebas asap rokok.</li></ul>"+
+      "<div class=\"tip\"><strong>Ingat:</strong> anak yang tinggal di lingkungan dengan sanitasi buruk lebih rentan diare berulang, meskipun makannya cukup.</div>" },
+    { title:"Imunisasi dan Posyandu", body:
+      "<p>Imunisasi melindungi anak dari penyakit yang bisa mengganggu pertumbuhan.</p>"+
+      "<h4>Yang perlu dilakukan</h4><ul>"+
+      "<li>Lengkapi imunisasi sesuai jadwal di buku KIA.</li>"+
+      "<li>Bawa anak ke posyandu setiap bulan untuk ditimbang dan diukur.</li>"+
+      "<li>Lihat kurva pertumbuhan di kartu KMS: garisnya harus naik.</li>"+
+      "<li>Kalau berat badan tidak naik 2 bulan berturut-turut, segera ke puskesmas.</li></ul>" },
+    { title:"Tanda Bahaya: Segera ke Tenaga Kesehatan", body:
+      "<p>Segera bawa anak ke posyandu, puskesmas, atau rumah sakit jika ada tanda berikut:</p>"+
+      "<ul class=\"danger-list\">"+
+      "<li><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/><path d=\"M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z\"/></svg>Berat badan tidak naik selama 2 bulan berturut-turut.</li>"+
+      "<li><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/><path d=\"M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z\"/></svg>Diare lebih dari 3 hari atau ada darah di tinja.</li>"+
+      "<li><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/><path d=\"M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z\"/></svg>Anak lemas, sulit makan, atau tampak sangat kurus.</li>"+
+      "<li><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/><path d=\"M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z\"/></svg>Demam tinggi atau sesak napas.</li>"+
+      "<li><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/><path d=\"M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z\"/></svg>Pembengkakan di kedua kaki atau perut.</li></ul>"+
+      "<div class=\"tip\"><strong>Jangan menunggu.</strong> Semakin cepat anak diperiksa, semakin cepat penanganannya.</div>" }
+  ];
+
+  /* ---------------- State ---------------- */
+  var state = { sex:null, age:null, name:"", answers:{}, qIndex:0 };
+  var HISTORY_KEY = "cegahstunting.history.v1";
+  var KADER_KEY = "cegahstunting.kader.v1";
+  var GROWTH_KEY = "cegahstunting.growth.v1";
+  var growthMode = "height";
+  var kaderQuery = "", kaderFilter = "all", kaderConfirmId = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var qs = function(sel, root){ return (root||document).querySelector(sel); };
+  var qsa = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+
+  /* ---------------- Navigasi ---------------- */
+  function showView(name){
+    if(name === "kader"){ renderKader(); }
+    qsa(".view").forEach(function(v){ v.classList.remove("is-active"); });
+    var el = $("view-" + name);
+    if(el) el.classList.add("is-active");
+    qsa(".top-link").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-go") === name); });
+    qsa(".nav-item").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-go") === name); });
+    window.scrollTo(0,0);
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("[data-go]") : null;
+    if(t){ showView(t.getAttribute("data-go")); }
+  });
+
+  /* ---------------- Toast ---------------- */
+  var toastTimer;
+  function toast(msg, kind){
+    var el = $("toast");
+    el.textContent = msg;
+    el.className = "toast is-visible" + (kind ? " " + kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.className = "toast"; }, 2600);
+  }
+
+  /* ---------------- Form: langkah 1 ---------------- */
+  qsa(".seg-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      qsa(".seg-btn").forEach(function(x){ x.classList.remove("is-selected"); });
+      b.classList.add("is-selected");
+      state.sex = b.getAttribute("data-sex");
+      $("err1").hidden = true;
+    });
+  });
+
+  $("next1").addEventListener("click", function(){
+    var ageRaw = $("childAge").value.trim();
+    var err = $("err1");
+    if(!state.sex){ err.textContent = "Pilih jenis kelamin anak dulu ya."; err.hidden = false; return; }
+    if(ageRaw === "" || isNaN(Number(ageRaw))){ err.textContent = "Isi umur anak dalam bulan, contoh: 24."; err.hidden = false; return; }
+    var age = Number(ageRaw);
+    if(age < 0 || age > 60){ err.textContent = "Umur anak antara 0 sampai 60 bulan."; err.hidden = false; return; }
+    err.hidden = true;
+    state.age = age;
+    state.name = $("childName").value.trim();
+    state.answers = {};
+    state.qIndex = 0;
+    $("step1").hidden = true;
+    $("step2").hidden = false;
+    renderQuestion();
+    $("screenCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* ---------------- Form: langkah 2 ---------------- */
+  function renderQuestion(){
+    var q = QUESTIONS[state.qIndex];
+    $("qText").textContent = q.text;
+    $("qHint").textContent = q.hint || "";
+    var box = $("qOptions");
+    box.innerHTML = "";
+    q.options.forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "option" + (state.answers[q.id] === o.v ? " is-selected" : "");
+      b.innerHTML = '<span class="opt-radio" aria-hidden="true"></span><span class="opt-label"><strong>' + o.l + "</strong></span>";
+      b.addEventListener("click", function(){
+        state.answers[q.id] = o.v;
+        qsa(".option", box).forEach(function(x){ x.classList.remove("is-selected"); });
+        b.classList.add("is-selected");
+        $("err2").hidden = true;
+      });
+      box.appendChild(b);
+    });
+    $("err2").hidden = true;
+    $("prevQ").textContent = state.qIndex === 0 ? "Kembali" : "Sebelumnya";
+    $("nextQ").textContent = state.qIndex === QUESTIONS.length - 1 ? "Lihat Hasil" : "Lanjut";
+    updateProgress();
+  }
+
+  function updateProgress(){
+    var total = QUESTIONS.length + 1;
+    var done = state.qIndex + 1;
+    var pct = Math.round((done / total) * 100);
+    $("progressLabel").textContent = "Pertanyaan " + (state.qIndex + 1) + " dari " + QUESTIONS.length;
+    $("progressPct").textContent = pct + "%";
+    $("progressFill").style.width = pct + "%";
+  }
+
+  $("prevQ").addEventListener("click", function(){
+    if(state.qIndex === 0){
+      $("step2").hidden = true;
+      $("step1").hidden = false;
+      $("progressLabel").textContent = "Langkah 1 dari 3";
+      $("progressPct").textContent = "0%";
+      $("progressFill").style.width = "0%";
+      return;
+    }
+    state.qIndex--;
+    renderQuestion();
+  });
+
+  $("nextQ").addEventListener("click", function(){
+    var q = QUESTIONS[state.qIndex];
+    if(!state.answers[q.id]){
+      $("err2").textContent = "Pilih salah satu jawaban dulu ya.";
+      $("err2").hidden = false;
+      return;
+    }
+    if(state.qIndex < QUESTIONS.length - 1){
+      state.qIndex++;
+      renderQuestion();
+    } else {
+      finish();
+    }
+  });
+
+  /* ---------------- Hitung skor ---------------- */
+  function computeResult(){
+    var score = 0, max = 0, flags = [];
+    QUESTIONS.forEach(function(q){
+      var ans = state.answers[q.id];
+      max += q.weight;
+      var risky = q.invert ? (ans === "tidak") : (ans === "ya");
+      if(risky){
+        score += q.weight;
+        flags.push(q.text.replace(/\?$/, ""));
+      }
+    });
+    var pct = max ? Math.round((score / max) * 100) : 0;
+    var level = pct >= 55 ? "high" : (pct >= 25 ? "medium" : "low");
+    return { score:score, max:max, pct:pct, level:level, flags:flags };
+  }
+
+  var ADVICE = {
+    low: [
+      "Pertahankan pemberian ASI dan MPASI bergizi seimbang.",
+      "Tetap bawa anak ke posyandu setiap bulan untuk ditimbang dan diukur.",
+      "Lengkapi imunisasi sesuai jadwal di buku KIA.",
+      "Jaga kebersihan rumah, air, dan makanan."
+    ],
+    medium: [
+      "Bawa anak ke posyandu minggu ini untuk diukur tinggi dan berat badannya.",
+      "Perbaiki MPASI: tambahkan lauk hewani (ikan, telur, ayam) setiap kali makan.",
+      "Pastikan anak mendapat ASI sampai 2 tahun.",
+      "Catat pertumbuhan di buku KIA/KMS dan lihat apakah garisnya naik.",
+      "Perbaiki akses air bersih dan kebiasaan cuci tangan pakai sabun."
+    ],
+    high: [
+      "Segera bawa anak ke puskesmas atau posyandu untuk diperiksa tenaga kesehatan.",
+      "Minta pengukuran tinggi badan menurut umur dan lihat kurva pertumbuhan.",
+      "Konsultasikan pola makan anak dan kemungkinan infeksi berulang.",
+      "Perbaiki sanitasi rumah dan pastikan air minum bersih.",
+      "Ikuti anjuran tenaga kesehatan, termasuk rujukan bila diperlukan."
+    ]
+  };
+
+  function finish(){
+    var r = computeResult();
+    var hero = $("resultHero");
+    hero.className = "result-hero " + r.level;
+    var label = r.level === "high" ? "Risiko Tinggi" : (r.level === "medium" ? "Risiko Sedang" : "Risiko Rendah");
+    $("resultPill").textContent = label;
+    $("resultScore").textContent = "Skor " + r.score + " dari " + r.max;
+    $("resultTitle").textContent = (state.name ? state.name + " — " : "") + label;
+    $("resultMeta").textContent = "Umur " + state.age + " bulan · " + (state.sex === "L" ? "Laki-laki" : "Perempuan") + " · " + new Date().toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"});
+    $("meterFill").style.width = r.pct + "%";
+
+    var flagBox = $("flagList");
+    flagBox.innerHTML = "";
+    if(r.flags.length === 0){
+      var li = document.createElement("li");
+      li.textContent = "Tidak ada tanda risiko yang terdeteksi dari jawaban Anda.";
+      flagBox.appendChild(li);
+    } else {
+      r.flags.forEach(function(t){
+        var li = document.createElement("li");
+        li.textContent = t;
+        flagBox.appendChild(li);
+      });
+    }
+
+    var advBox = $("adviceList");
+    advBox.innerHTML = "";
+    ADVICE[r.level].forEach(function(t){
+      var li = document.createElement("li");
+      li.textContent = t;
+      advBox.appendChild(li);
+    });
+
+    $("resultFootnote").textContent = "Hasil ini berdasarkan " + QUESTIONS.length + " pertanyaan dan bukan diagnosis medis. Simpan atau bagikan hasil ini untuk ditanyakan ke tenaga kesehatan.";
+
+    $("step2").hidden = true;
+    $("step3").hidden = false;
+    $("progressWrap").hidden = true;
+    saveHistory(r, label);
+    $("screenCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  /* ---------------- Riwayat ---------------- */
+  function readHistory(){
+    try{
+      var raw = localStorage.getItem(HISTORY_KEY);
+      if(!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function writeHistory(arr){
+    try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); return true; }
+    catch(e){ return false; }
+  }
+  function saveHistory(r, label){
+    var arr = readHistory();
+    arr.unshift({
+      name: state.name || "Anak",
+      age: state.age,
+      sex: state.sex,
+      level: r.level,
+      label: label,
+      score: r.score,
+      date: new Date().toISOString()
+    });
+    arr = arr.slice(0, 20);
+    var ok = writeHistory(arr);
+    renderHistory();
+    if(!ok) $("storageNote").textContent = "Riwayat tidak bisa disimpan di perangkat ini (penyimpanan diblokir browser).";
+  }
+  function renderHistory(){
+    var box = $("historyList");
+    var arr = readHistory();
+    box.innerHTML = "";
+    if(arr.length === 0){
+      box.innerHTML = '<p class="empty-state">Belum ada riwayat. Hasil cek akan muncul di sini.</p>';
+      return;
+    }
+    arr.forEach(function(h, i){
+      var d = new Date(h.date);
+      var item = document.createElement("div");
+      item.className = "history-item";
+      item.innerHTML =
+        '<div class="history-main"><span class="history-name">' + escapeHtml(h.name) + '</span>' +
+        '<span class="history-age">' + h.age + ' bln</span>' +
+        '<div class="history-meta">' + h.label + ' · ' + d.toLocaleDateString("id-ID", {day:"numeric", month:"short", year:"numeric"}) + '</div></div>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-del="' + i + '">Hapus</button>';
+      box.appendChild(item);
+    });
+    qsa("[data-del]", box).forEach(function(b){
+      b.addEventListener("click", function(){
+        var idx = Number(b.getAttribute("data-del"));
+        var a = readHistory();
+        a.splice(idx, 1);
+        writeHistory(a);
+        renderHistory();
+      });
+    });
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  $("btnClearHistory").addEventListener("click", function(){
+    if(readHistory().length === 0){ toast("Riwayat masih kosong."); return; }
+    writeHistory([]);
+    renderHistory();
+    toast("Riwayat dihapus.", "success");
+  });
+
+
+  /* ---------------- Grafik pertumbuhan ---------------- */
+  var WHO = {
+    L: {
+      height: [
+        [0,49.9,46.1,44.2,53.7,55.5],[1,54.7,50.8,48.9,58.6,60.6],[2,58.4,54.4,52.4,62.4,64.4],[3,61.4,57.3,55.3,65.5,67.6],
+        [4,63.9,59.7,57.6,68.0,70.1],[5,65.9,61.7,59.6,70.1,72.2],[6,67.6,63.3,61.2,71.9,74.0],[7,69.2,64.8,62.7,73.5,75.7],
+        [8,70.6,66.2,64.0,75.0,77.2],[9,72.0,67.5,65.2,76.5,78.7],[10,73.3,68.7,66.4,77.9,80.1],[11,74.5,69.9,67.6,79.2,81.5],
+        [12,75.7,71.0,68.6,80.5,82.9],[15,79.1,74.1,71.6,84.2,86.7],[18,82.3,77.2,74.7,87.7,90.4],[21,85.1,79.9,77.4,90.9,93.8],
+        [24,87.8,82.5,80.0,94.0,97.1],[30,91.4,86.0,83.4,98.0,101.4],[36,96.1,90.2,87.4,103.5,107.2],[42,99.9,93.8,90.9,107.8,111.7],
+        [48,103.3,97.0,94.0,111.7,115.9],[54,106.7,100.2,97.1,115.6,120.0],[60,110.0,103.3,100.0,119.3,124.0]
+      ],
+      weight: [
+        [0,3.3,2.5,2.1,4.4,5.0],[1,4.5,3.4,2.9,5.8,6.6],[2,5.6,4.3,3.8,7.1,8.0],[3,6.4,5.0,4.4,8.0,9.0],
+        [4,7.0,5.6,4.9,8.7,9.7],[5,7.5,6.0,5.3,9.3,10.4],[6,7.9,6.4,5.7,9.8,10.9],[7,8.3,6.7,5.9,10.3,11.4],
+        [8,8.6,6.9,6.2,10.7,11.9],[9,8.9,7.1,6.4,11.0,12.3],[10,9.2,7.4,6.6,11.4,12.7],[11,9.4,7.6,6.8,11.7,13.0],
+        [12,9.6,7.7,6.9,12.0,13.3],[15,10.3,8.4,7.5,12.8,14.3],[18,10.9,8.9,8.0,13.7,15.3],[21,11.5,9.4,8.4,14.5,16.3],
+        [24,12.2,9.9,8.9,15.3,17.3],[30,13.3,10.9,9.8,16.9,19.2],[36,14.3,11.8,10.6,18.3,21.0],[42,15.3,12.6,11.4,19.8,22.7],
+        [48,16.3,13.4,12.1,21.2,24.4],[54,17.3,14.2,12.8,22.7,26.2],[60,18.3,15.0,13.5,24.2,28.0]
+      ]
+    },
+    P: {
+      height: [
+        [0,49.1,45.4,43.6,52.9,54.7],[1,53.7,49.8,47.9,57.6,59.5],[2,57.1,53.2,51.2,61.1,63.1],[3,59.8,55.8,53.8,64.0,66.1],
+        [4,62.1,58.0,55.9,66.4,68.6],[5,64.0,59.9,57.7,68.5,70.7],[6,65.7,61.5,59.2,70.3,72.5],[7,67.3,63.0,60.7,72.0,74.2],
+        [8,68.7,64.3,62.0,73.5,75.8],[9,70.1,65.6,63.3,75.0,77.4],[10,71.5,66.8,64.5,76.4,78.9],[11,72.8,68.0,65.7,77.8,80.3],
+        [12,74.0,69.2,66.8,79.2,81.7],[15,77.5,72.4,69.9,83.0,85.7],[18,80.7,75.2,72.7,86.5,89.4],[21,83.7,77.9,75.3,89.8,92.9],
+        [24,86.4,80.3,77.7,92.9,96.1],[30,90.7,84.3,81.5,97.7,101.2],[36,95.1,88.4,85.4,102.7,106.5],[42,99.0,92.1,89.0,107.1,111.2],
+        [48,102.7,95.5,92.3,111.2,115.6],[54,106.2,98.8,95.5,115.2,119.9],[60,109.4,101.8,98.4,119.0,124.0]
+      ],
+      weight: [
+        [0,3.2,2.4,2.0,4.2,4.8],[1,4.2,3.2,2.7,5.5,6.2],[2,5.1,3.9,3.4,6.6,7.5],[3,5.8,4.5,4.0,7.5,8.5],
+        [4,6.4,5.0,4.4,8.2,9.3],[5,6.9,5.4,4.8,8.8,10.0],[6,7.3,5.7,5.1,9.3,10.6],[7,7.6,6.0,5.3,9.8,11.1],
+        [8,7.9,6.3,5.6,10.2,11.6],[9,8.2,6.5,5.8,10.5,12.0],[10,8.5,6.7,6.0,10.9,12.4],[11,8.7,6.9,6.2,11.2,12.8],
+        [12,8.9,7.0,6.3,11.5,13.1],[15,9.6,7.6,6.9,12.4,14.2],[18,10.2,8.1,7.4,13.2,15.2],[21,10.9,8.6,7.9,14.0,16.2],
+        [24,11.5,9.0,8.2,14.8,17.2],[30,12.7,9.9,9.1,16.5,19.3],[36,13.9,10.8,9.9,18.1,21.5],[42,15.0,11.6,10.7,19.8,23.6],
+        [48,16.1,12.4,11.4,21.5,26.0],[54,17.2,13.2,12.2,23.3,28.5],[60,18.2,13.9,12.9,25.2,31.2]
+      ]
+    }
+  };
+  function whoAt(sex, kind, age){
+    var rows = WHO[sex || "L"][kind];
+    if(age <= rows[0][0]) return rows[0];
+    var last = rows[rows.length-1];
+    if(age >= last[0]) return last;
+    for(var i=0;i<rows.length-1;i++){
+      var a = rows[i], b = rows[i+1];
+      if(age >= a[0] && age <= b[0]){
+        var t = (age - a[0]) / (b[0] - a[0]);
+        return a.map(function(v, j){ return j === 0 ? age : v + (b[j] - v) * t; });
+      }
+    }
+    return last;
+  }
+  function growthStatus(sex, kind, age, val){
+    var r = whoAt(sex, kind, age);
+    if(val < r[3]) return { level:"high", text: kind === "height" ? "Tinggi badan jauh di bawah acuan (di bawah −3 SD)." : "Berat badan jauh di bawah acuan (di bawah −3 SD)." };
+    if(val < r[2]) return { level:"medium", text: kind === "height" ? "Tinggi badan di bawah acuan (antara −3 SD dan −2 SD)." : "Berat badan di bawah acuan (antara −3 SD dan −2 SD)." };
+    if(val > r[5]) return { level:"medium", text: kind === "height" ? "Tinggi badan di atas acuan (di atas +3 SD)." : "Berat badan di atas acuan (di atas +3 SD)." };
+    if(val > r[4]) return { level:"medium", text: kind === "height" ? "Tinggi badan di atas acuan (antara +2 SD dan +3 SD)." : "Berat badan di atas acuan (antara +2 SD dan +3 SD)." };
+    return { level:"low", text: kind === "height" ? "Tinggi badan dalam rentang normal." : "Berat badan dalam rentang normal." };
+  }
+  function readGrowth(){
+    try{
+      var raw = localStorage.getItem(GROWTH_KEY);
+      if(!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function writeGrowth(arr){
+    try{ localStorage.setItem(GROWTH_KEY, JSON.stringify(arr)); return true; }catch(e){ return false; }
+  }
+  function parseNum(v){
+    if(v === null || v === undefined) return NaN;
+    var s = String(v).trim().replace(",", ".");
+    if(s === "") return NaN;
+    return Number(s);
+  }
+  function growthInputs(){
+    return {
+      sex: $("growthSex").value,
+      age: parseNum($("growthAge").value),
+      height: parseNum($("growthHeight").value),
+      weight: parseNum($("growthWeight").value)
+    };
+  }
+  function drawGrowthChart(sex, kind, age, val){
+    var svg = $("growthChart");
+    var W = 640, H = 340, L = 52, R = 16, T = 18, B = 40;
+    var rows = WHO[sex][kind];
+    var yMin = kind === "height" ? 40 : 0;
+    var yMax = kind === "height" ? 125 : 30;
+    var xMax = 60;
+    var px = function(a){ return L + (a / xMax) * (W - L - R); };
+    var py = function(v){ return T + (1 - (v - yMin) / (yMax - yMin)) * (H - T - B); };
+    var line = function(col){ return rows.map(function(r, i){ return (i ? "L" : "M") + px(r[0]).toFixed(1) + " " + py(r[col]).toFixed(1); }).join(" "); };
+    var band = function(hi, lo){
+      var top = rows.map(function(r){ return px(r[0]).toFixed(1) + " " + py(r[hi]).toFixed(1); }).join(" L");
+      var bot = rows.slice().reverse().map(function(r){ return px(r[0]).toFixed(1) + " " + py(r[lo]).toFixed(1); }).join(" L");
+      return "M" + top + " L" + bot + " Z";
+    };
+    var out = "";
+    out += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '" fill="#fff"/>';
+    out += '<path d="' + band(4, 3) + '" fill="#fbdcd6" opacity=".85"/>';
+    out += '<path d="' + band(5, 4) + '" fill="#fff1cf" opacity=".9"/>';
+    out += '<path d="' + band(2, 1) + '" fill="#d9f2e0" opacity=".9"/>';
+    out += '<path d="' + band(3, 2) + '" fill="#fff1cf" opacity=".9"/>';
+    out += '<path d="' + band(6, 5) + '" fill="#fff1cf" opacity=".9"/>';
+    var ticks = kind === "height" ? [40, 60, 80, 100, 120] : [0, 5, 10, 15, 20, 25, 30];
+    ticks.forEach(function(tv){
+      var y = py(tv).toFixed(1);
+      out += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="#e6ebf2" stroke-width="1"/>';
+      out += '<text x="' + (L - 8) + '" y="' + (Number(y) + 4) + '" text-anchor="end" font-size="11" fill="#6b7a90">' + tv + '</text>';
+    });
+    [0, 12, 24, 36, 48, 60].forEach(function(tv){
+      var x = px(tv).toFixed(1);
+      out += '<line x1="' + x + '" y1="' + T + '" x2="' + x + '" y2="' + (H - B) + '" stroke="#eef2f7" stroke-width="1"/>';
+      out += '<text x="' + x + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#6b7a90">' + tv + '</text>';
+    });
+    out += '<path d="' + line(1) + '" fill="none" stroke="#2f8f5b" stroke-width="2"/>';
+    out += '<path d="' + line(2) + '" fill="none" stroke="#c98a1e" stroke-width="1.4" stroke-dasharray="4 3"/>';
+    out += '<path d="' + line(3) + '" fill="none" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 3"/>';
+    out += '<path d="' + line(4) + '" fill="none" stroke="#c98a1e" stroke-width="1.4" stroke-dasharray="4 3"/>';
+    out += '<path d="' + line(5) + '" fill="none" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="4 3"/>';
+    out += '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#6b7a90">Umur (bulan)</text>';
+    out += '<text x="14" y="' + (T + (H - T - B) / 2) + '" text-anchor="middle" font-size="11" fill="#6b7a90" transform="rotate(-90 14 ' + (T + (H - T - B) / 2) + ')">' + (kind === "height" ? "Tinggi (cm)" : "Berat (kg)") + '</text>';
+    if(!isNaN(age) && !isNaN(val) && age >= 0 && age <= 60){
+      var cx = px(age), cy = py(Math.max(yMin, Math.min(yMax, val)));
+      out += '<line x1="' + cx.toFixed(1) + '" y1="' + T + '" x2="' + cx.toFixed(1) + '" y2="' + (H - B) + '" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>';
+      out += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6" fill="#0f766e" stroke="#fff" stroke-width="2"/>';
+    }
+    svg.innerHTML = out;
+  }
+  function renderGrowth(){
+    var g = growthInputs();
+    var ageOk = !isNaN(g.age) && g.age >= 0 && g.age <= 60;
+    var val = growthMode === "height" ? g.height : g.weight;
+    var valOk = !isNaN(val) && val > 0;
+    var box = $("growthChartBox"), st = $("growthStatus");
+    if(!ageOk || !valOk){
+      box.hidden = true;
+      st.className = "growth-status none";
+      st.innerHTML = "<strong>Isi data dulu</strong>Masukkan umur (0–60 bulan) dan " + (growthMode === "height" ? "tinggi badan" : "berat badan") + " anak untuk melihat posisinya di grafik.";
+      renderGrowthList();
+      return;
+    }
+    box.hidden = false;
+    drawGrowthChart(g.sex, growthMode, g.age, val);
+    var r = growthStatus(g.sex, growthMode, g.age, val);
+    var ref = whoAt(g.sex, g.age, growthMode);
+    var who = whoAt(g.sex, growthMode, g.age);
+    st.className = "growth-status " + r.level;
+    st.innerHTML = "<strong>" + r.text + "</strong>Acuan median umur " + g.age + " bulan: " + who[1].toFixed(1) + (growthMode === "height" ? " cm" : " kg") + " · batas −2 SD: " + who[2].toFixed(1) + (growthMode === "height" ? " cm" : " kg") + ". Nilai anak: " + val.toFixed(1) + (growthMode === "height" ? " cm" : " kg") + ".";
+    renderGrowthList();
+  }
+  function renderGrowthList(){
+    var box = $("growthList");
+    var arr = readGrowth().slice(0, 8);
+    box.innerHTML = "";
+    if(arr.length === 0) return;
+    var head = document.createElement("p");
+    head.className = "step-desc";
+    head.style.margin = "14px 0 4px";
+    head.textContent = "Tersimpan terakhir";
+    box.appendChild(head);
+    arr.forEach(function(h, i){
+      var st = growthStatus(h.sex, h.kind, h.age, h.value);
+      var row = document.createElement("div");
+      row.className = "growth-row";
+      row.innerHTML = '<div class="growth-row-main"><div class="growth-row-name">' + escapeHtml(h.name || "Anak") + '</div>' +
+        '<div class="growth-row-meta">' + h.age + ' bln · ' + (h.kind === "height" ? "TB" : "BB") + ' ' + Number(h.value).toFixed(1) + (h.kind === "height" ? " cm" : " kg") + ' · ' + new Date(h.date).toLocaleDateString("id-ID", {day:"numeric", month:"short"}) + '</div></div>' +
+        '<span class="pill ' + st.level + '">' + (st.level === "low" ? "Normal" : (st.level === "medium" ? "Waspada" : "Risiko")) + '</span>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-gdel="' + i + '">Hapus</button>';
+      box.appendChild(row);
+    });
+    qsa("[data-gdel]", box).forEach(function(b){
+      b.addEventListener("click", function(){
+        var idx = Number(b.getAttribute("data-gdel"));
+        var a = readGrowth();
+        a.splice(idx, 1);
+        writeGrowth(a);
+        renderGrowthList();
+      });
+    });
+  }
+  function saveGrowth(){
+    var g = growthInputs();
+    var val = growthMode === "height" ? g.height : g.weight;
+    if(isNaN(g.age) || g.age < 0 || g.age > 60){ toast("Isi umur 0–60 bulan dulu.", "error"); return; }
+    if(isNaN(val) || val <= 0){ toast("Isi " + (growthMode === "height" ? "tinggi" : "berat") + " badan dulu.", "error"); return; }
+    var arr = readGrowth();
+    arr.unshift({ sex:g.sex, age:g.age, kind:growthMode, value:val, name:"Anak", date:new Date().toISOString() });
+    writeGrowth(arr.slice(0, 20));
+    renderGrowth();
+    toast("Pertumbuhan disimpan.", "success");
+  }
+  qsa(".growth-tab").forEach(function(b){
+    b.addEventListener("click", function(){
+      growthMode = b.getAttribute("data-growth");
+      qsa(".growth-tab").forEach(function(x){
+        var on = x === b;
+        x.classList.toggle("is-active", on);
+        x.setAttribute("aria-selected", String(on));
+      });
+      renderGrowth();
+    });
+  });
+  ["growthSex","growthAge","growthHeight","growthWeight"].forEach(function(id){
+    $(id).addEventListener("input", renderGrowth);
+    $(id).addEventListener("change", renderGrowth);
+  });
+
+  /* ---------------- Mode kader ---------------- */
+  function readKader(){
+    try{
+      var raw = localStorage.getItem(KADER_KEY);
+      if(!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function writeKader(arr){
+    try{ localStorage.setItem(KADER_KEY, JSON.stringify(arr)); return true; }catch(e){ return false; }
+  }
+  function kaderLevel(item){
+    var h = growthStatus(item.sex, "height", item.age, item.height);
+    var w = growthStatus(item.sex, "weight", item.age, item.weight);
+    if(h.level === "high" || w.level === "high") return "high";
+    if(h.level === "medium" || w.level === "medium") return "medium";
+    return "low";
+  }
+  function kaderLabel(l){ return l === "high" ? "Risiko tinggi" : (l === "medium" ? "Perlu perhatian" : "Normal"); }
+  function renderKader(){
+    var arr = readKader();
+    var list = $("kaderList"), empty = $("kaderEmpty"), sum = $("kaderSummary"), tb = $("kaderToolbar");
+    var counts = { low:0, medium:0, high:0 };
+    arr.forEach(function(a){ counts[kaderLevel(a)]++; });
+    $("kaderLow").textContent = counts.low;
+    $("kaderMid").textContent = counts.medium;
+    $("kaderHigh").textContent = counts.high;
+    $("kaderCount").textContent = arr.length ? arr.length + " anak tercatat di perangkat ini." : "Belum ada data anak.";
+    sum.hidden = arr.length === 0;
+    tb.hidden = arr.length === 0;
+    var q = kaderQuery.toLowerCase();
+    var shown = arr.filter(function(a){
+      var lv = kaderLevel(a);
+      if(kaderFilter !== "all" && lv !== kaderFilter) return false;
+      if(q && String(a.name || "").toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    list.innerHTML = "";
+    empty.hidden = arr.length !== 0;
+    if(arr.length && shown.length === 0){
+      var p = document.createElement("p");
+      p.className = "empty-state";
+      p.textContent = "Tidak ada anak yang cocok dengan pencarian atau saringan.";
+      list.appendChild(p);
+      return;
+    }
+    shown.forEach(function(a){
+      var lv = kaderLevel(a);
+      var item = document.createElement("div");
+      item.className = "kader-item";
+      item.innerHTML =
+        '<div class="kader-item-main"><div class="kader-item-name">' + escapeHtml(a.name || "Anak") + '</div>' +
+        '<div class="kader-item-meta">' + a.age + ' bln · ' + (a.sex === "L" ? "L" : "P") + ' · TB ' + Number(a.height).toFixed(1) + ' cm · BB ' + Number(a.weight).toFixed(1) + ' kg' +
+        (a.note ? ' · ' + escapeHtml(a.note) : '') + '</div></div>' +
+        '<span class="pill ' + lv + '">' + kaderLabel(lv) + '</span>' +
+        '<div class="kader-item-actions">' +
+        '<button class="icon-btn" type="button" data-kdel="' + a.id + '" aria-label="Hapus data anak">' +
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>' +
+        '</div>';
+      list.appendChild(item);
+    });
+    qsa("[data-kdel]", list).forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-kdel");
+        if(kaderConfirmId !== id){ kaderConfirmId = id; b.classList.add("confirm"); toast("Tekan sekali lagi untuk menghapus."); return; }
+        var a = readKader().filter(function(x){ return x.id !== id; });
+        writeKader(a);
+        kaderConfirmId = null;
+        renderKader();
+        toast("Data anak dihapus.", "success");
+      });
+    });
+  }
+  function kaderError(msg){
+    var el = $("kaderError");
+    if(!msg){ el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    el.textContent = msg;
+  }
+  $("kaderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("kaderName").value.trim();
+    var sex = $("kaderSex").value;
+    var age = parseNum($("kaderAge").value);
+    var height = parseNum($("kaderHeight").value);
+    var weight = parseNum($("kaderWeight").value);
+    var note = $("kaderNote").value.trim();
+    if(!name){ kaderError("Isi nama atau inisial anak dulu."); $("kaderName").focus(); return; }
+    if(isNaN(age) || age < 0 || age > 60){ kaderError("Umur harus antara 0 dan 60 bulan."); $("kaderAge").focus(); return; }
+    if(isNaN(height) || height < 40 || height > 130){ kaderError("Tinggi badan harus antara 40 dan 130 cm."); $("kaderHeight").focus(); return; }
+    if(isNaN(weight) || weight < 1 || weight > 30){ kaderError("Berat badan harus antara 1 dan 30 kg."); $("kaderWeight").focus(); return; }
+    kaderError("");
+    var arr = readKader();
+    arr.unshift({ id: String(Date.now()) + Math.random().toString(36).slice(2,6), name:name, sex:sex, age:age, height:height, weight:weight, note:note, date:new Date().toISOString() });
+    var ok = writeKader(arr.slice(0, 200));
+    if(!ok){ kaderError("Penyimpanan diblokir browser, data tidak bisa disimpan."); return; }
+    $("kaderForm").reset();
+    renderKader();
+    toast("Data " + name + " disimpan.", "success");
+  });
+  $("kaderSearch").addEventListener("input", function(){ kaderQuery = this.value; renderKader(); });
+  $("kaderFilter").addEventListener("change", function(){ kaderFilter = this.value; renderKader(); });
+  $("kaderClear").addEventListener("click", function(){
+    if(readKader().length === 0){ toast("Daftar masih kosong."); return; }
+    if(!window.confirm("Hapus semua data anak di daftar kader?")) return;
+    writeKader([]);
+    renderKader();
+    toast("Semua data kader dihapus.", "success");
+  });
+  $("kaderExport").addEventListener("click", function(){
+    var arr = readKader();
+    if(arr.length === 0){ toast("Belum ada data untuk diekspor."); return; }
+    var esc = function(v){ return '"' + String(v === undefined || v === null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lines = ["Nama,Jenis Kelamin,Umur (bulan),Tinggi (cm),Berat (kg),Status,Catatan,Tanggal"];
+    arr.forEach(function(a){
+      lines.push([esc(a.name), esc(a.sex === "L" ? "Laki-laki" : "Perempuan"), a.age, Number(a.height).toFixed(1), Number(a.weight).toFixed(1), esc(kaderLabel(kaderLevel(a))), esc(a.note || ""), esc(new Date(a.date).toLocaleDateString("id-ID"))].join(","));
+    });
+    var csv = lines.join("\n");
+    var box = $("kaderExportBox");
+    box.hidden = false;
+    box.value = csv;
+    box.focus();
+    box.select();
+    var copied = false;
+    try{ copied = document.execCommand("copy"); }catch(e){}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(csv).then(function(){ toast("CSV disalin ke clipboard.", "success"); }, function(){});
+    } else if(copied){
+      toast("CSV disalin ke clipboard.", "success");
+    } else {
+      toast("CSV siap. Salin manual dari kotak di bawah.");
+    }
+  });
+
+  /* ---------------- Hasil: bagikan & cetak ---------------- */
+  $("btnShare").addEventListener("click", function(){
+    var text = $("resultTitle").textContent + "\n" + $("resultMeta").textContent + "\n" +
+      $("resultPill").textContent + " (" + $("resultScore").textContent + ")\n" +
+      "Catatan: ini alat bantu skrining, bukan diagnosis. Periksa ke posyandu/puskesmas.";
+    if(navigator.share){
+      navigator.share({ title:"Hasil Cek Tanda Stunting", text:text }).catch(function(){});
+      return;
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("Hasil disalin ke clipboard.", "success"); },
+        function(){ fallbackCopy(text); });
+      return;
+    }
+    fallbackCopy(text);
+  });
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast("Hasil disalin ke clipboard.", "success");
+    }catch(e){ toast("Tidak bisa menyalin otomatis. Salin manual ya.", "error"); }
+  }
+  $("btnPrint").addEventListener("click", function(){ window.print(); });
+  $("btnAgain").addEventListener("click", function(){
+    state = { sex:null, age:null, name:"", answers:{}, qIndex:0 };
+    $("childName").value = "";
+    $("childAge").value = "";
+    qsa(".seg-btn").forEach(function(x){ x.classList.remove("is-selected"); });
+    $("step3").hidden = true;
+    $("step1").hidden = false;
+    $("progressWrap").hidden = false;
+    $("progressLabel").textContent = "Langkah 1 dari 3";
+    $("progressPct").textContent = "0%";
+    $("progressFill").style.width = "0%";
+    $("screenCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* ---------------- Panduan ---------------- */
+  function buildGuide(){
+    var acc = $("accordion");
+    var idx = $("guideIndex");
+    GUIDE.forEach(function(g, i){
+      var item = document.createElement("div");
+      item.className = "acc-item";
+      item.id = "acc-" + i;
+      item.innerHTML =
+        '<button class="acc-btn" type="button" aria-expanded="false" aria-controls="panel-' + i + '">' +
+        '<span class="acc-num">' + (i + 1) + '</span>' +
+        '<span class="acc-title">' + g.title + '</span>' +
+        '<svg class="acc-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="acc-panel" id="panel-' + i + '" hidden>' + g.body + '</div>';
+      acc.appendChild(item);
+
+      var btn = qs(".acc-btn", item);
+      btn.addEventListener("click", function(){
+        var open = item.classList.contains("is-open");
+        item.classList.toggle("is-open", !open);
+        btn.setAttribute("aria-expanded", String(!open));
+        qs(".acc-panel", item).hidden = open;
+      });
+
+      var ib = document.createElement("button");
+      ib.type = "button";
+      ib.innerHTML = '<span class="num">' + (i + 1) + '</span><span>' + g.title + '</span>';
+      ib.addEventListener("click", function(){
+        qsa(".guide-index button").forEach(function(x){ x.classList.remove("is-active"); });
+        ib.classList.add("is-active");
+        var open = item.classList.contains("is-open");
+        if(!open){ btn.click(); }
+        item.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+      idx.appendChild(ib);
+    });
+  }
+
+  /* ---------------- Gambar: fallback kalau file tidak ada ---------------- */
+  qsa(".hero-media img, .photo-wrap img").forEach(function(img){
+    function markBroken(){
+      img.classList.add("is-broken");
+      if(img.parentElement){ img.parentElement.classList.add("is-broken"); }
+    }
+    if(img.complete && img.naturalWidth === 0){ markBroken(); }
+    img.addEventListener("error", markBroken);
+  });
+
+  /* ---------------- Init ---------------- */
+  buildGuide();
+  renderHistory();
+  if(!window.localStorage){
+    $("storageNote").textContent = "Penyimpanan tidak tersedia di browser ini, riwayat tidak bisa disimpan.";
+  }
+})();
+</script>
+</body>
+</html>
